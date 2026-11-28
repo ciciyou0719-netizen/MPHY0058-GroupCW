@@ -6,3 +6,27 @@ Photoplethysmography or PPG is a non-invasive optical technique that can detect 
 Smartphone cameras can also capture these variations. Scully et al. (2012) demonstrated how averaging green-channel pixel intensities across successive video frames of a fingertip produces a time-varying signal suitable for estimating the participants' heart-rate with potential application for taking other readings too, such as oxygen saturation or respiratory rate.
 
 This coursework uses Python to analyse optical-sensor measurements and grayscaled video frames by generating time-series plots and estimating heart rate from both technique data sources.
+
+## Problem 1: Optical sensor
+
+The aim of Problem 1 is to calculate the heart rate automatically from the output of an optical sensor, given as a 30 s time series of the light intensity reflected from a finger. Section 1.1 describes how the data was loaded and plotted, and Section 1.2 then presents two methods to estimate the heart rate.
+
+### 1.1 Loading and plotting the PPG signal
+
+This part of the analysis was carried out in Python, using the `pandas` library to load and handle the data and `matplotlib.pyplot` to plot it. First, the data was loaded with `pd.read_csv()`. Since the file has no header row, `header=None` was used so that the first measurement was not read as column names, and the columns were named "time" and "signal" with `names`. Next, the data was checked with `head()` and `len()`: it contains 913 samples recorded every 0.033 s, which corresponds to a sampling frequency of about 30 Hz over 30 s. Finally, the signal was plotted against time with `plt.plot()`, with axis labels and a title added using `plt.xlabel()`, `plt.ylabel()` and `plt.title()`, and saved with `plt.savefig()` (Figure 1).
+
+![Raw PPG signal](ppg_signal.png)
+
+*Figure 1: Raw PPG signal from the optical sensor over time.*
+
+Figure 1 shows a periodic signal with one peak per heartbeat, roughly once per second. However, the overall level of the signal is not constant: it is higher during the first 4 s, then drops, and dips again around 16–18 s. This level corresponds to the DC baseline of the PPG signal (Allen, 2007), and its slow change over time is known as baseline drift.
+
+To make this drift visible, the baseline was estimated with a moving average, `s.rolling(60, center=True).mean()`, and then plotted in red on top of the signal, with a legend added using `plt.legend()` (Figure 2). The 60-sample window (about 2 s, or two heartbeats) was chosen because it is long enough for the peaks and troughs of each beat to cancel out, but still short enough to follow the slow drift. In addition, `center=True` averages on both sides of each point, so the baseline is not delayed.
+
+![PPG signal and baseline drift](ppg_baseline.png)
+
+*Figure 2: PPG signal (blue) and its baseline estimated with a 2 s moving average (red).*
+
+As expected, Figure 2 confirms that the baseline drops from about 28 to 19 a.u. in the first 5 s and dips to about 15 a.u. around 16–18 s. This is likely due to the sensor settling at the start, and to breathing or changes in finger pressure afterwards.
+
+Although this drift does not come from the heartbeat, it can still bias the heart-rate estimate: on the one hand, it adds large low-frequency components to the spectrum; on the other hand, it makes a fixed amplitude threshold unreliable for detecting beats. Therefore, the two methods in Section 1.2 are designed to deal with it: the FFT method only searches for the heart-rate peak above 0.5 Hz, while the peak detection method uses peak prominence, which is measured relative to the surrounding troughs and is therefore not affected by changes in signal level. Finally, comparing the two methods allows the heart-rate estimate to be cross-checked.
