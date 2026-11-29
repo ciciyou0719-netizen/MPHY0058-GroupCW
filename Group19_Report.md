@@ -30,3 +30,29 @@ To make this drift visible, the baseline was estimated with a moving average, `s
 As expected, Figure 2 confirms that the baseline drops from about 28 to 19 a.u. in the first 5 s and dips to about 15 a.u. around 16–18 s. This is likely due to the sensor settling at the start, and to breathing or changes in finger pressure afterwards.
 
 Although this drift does not come from the heartbeat, it can still bias the heart-rate estimate: on the one hand, it adds large low-frequency components to the spectrum; on the other hand, it makes a fixed amplitude threshold unreliable for detecting beats. Therefore, the two methods in Section 1.2 are designed to deal with it: the FFT method only searches for the heart-rate peak above 0.5 Hz, while the peak detection method uses peak prominence, which is measured relative to the surrounding troughs and is therefore not affected by changes in signal level. Finally, comparing the two methods allows the heart-rate estimate to be cross-checked.
+
+### 1.2 Calculating the heart rate
+
+In this section, the heart rate was calculated using two different methods: using the Fast Fourier Transform (FFT) to obtain the prominent frequencies present in the signal, and finding the peaks present in the signal over time.
+
+#### 1.2.1 Method 1: FFT
+
+To perform the FFT on the signal, the `NumPy` library was used, which contains the `fft` function and several other necessary functions. First, the `np.fft.rfft()` function was used to obtain the Fourier transform. As the input signal is real-valued, this function avoids redundant negative-frequency components. Because the Fourier transform returns real and imaginary components, `np.abs()` calculates the magnitude of each Fourier coefficient. Outputs were saved into `signal_fft`.
+
+The next step was to return the Discrete Fourier Transform sample frequencies using `np.fft.rfftfreq()`. For this, we need the number of samples in the signal, found using the `len()` function. The sampling interval was calculated by taking the mean of the difference between the time stamps of each reading: `np.mean(np.diff(t))`. Finally, the graph of the FFT of the optical sensor was plotted to show the existing frequencies and saved.
+
+![FFT of Optical Sensor Signal](fft_optical_sensor_signal.png)
+
+*Figure 3: FFT of Optical Signal Sensor showing the prominent frequencies in the signal*
+
+It is evident from the graph that the highest magnitudes occur in the low-frequency region, possibly corresponding to the baseline drift and DC component as discussed above (Allen, 2007). The second highest peak lies well within the expected heart rate frequency range. Therefore, the analysis focuses on the frequencies between 0.5 Hz and 4.0 Hz (corresponding to 30 BPM and 240 BPM) using `heart_rate_range = (frequencies >= 0.5) & (frequencies <= 4.0)`, and finding the highest peak in that range.
+
+Next, the FFT and frequency values corresponding to the heart rate range were extracted. `np.argmax()` was used to find the index of the maximum magnitude in the range in the next step. This was used to find the frequency associated with the heart rate using `heart_rate_frequencies[heart_rate_index]` and calculate the heart rate using by multiplying the frequency by 60. The calculated heart rate was displayed to 1 decimal place: 55.1 BPM.
+
+Finally, the focus area in the FFT, with the heart frequency shown with dashed lines using the `plt.axvline()` function, was plotted.
+
+![FFT of Optical Sensor Signal in the Heart Rate Range](fft_heart_rate_range.png)
+
+*Figure 4: FFT magnitude spectrum within the selected frequency range (0.5–4.0 Hz), with the identified heart-rate frequency indicated by a red dashed line.*
+
+#### 1.2.2 Method 2: Find Peaks
