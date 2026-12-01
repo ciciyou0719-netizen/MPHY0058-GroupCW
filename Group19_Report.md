@@ -56,3 +56,17 @@ Finally, the focus area in the FFT, with the heart frequency shown with dashed l
 *Figure 4: FFT magnitude spectrum within the selected frequency range (0.5–4.0 Hz), with the identified heart-rate frequency indicated by a red dashed line.*
 
 #### 1.2.2 Method 2: Find Peaks
+
+
+## Problem 2: Video Recording by Camera
+The heartrate can be extracted from the variation of light intensity recorded by a camera, which is based on the theory of photoplethysmography (ppg) (Mather et al., 2024). The following parts assess the python method produced to show how the data collected by camera on one’s finger can be processed and analyzed. Python library OpenCV is applied to processing the video, the Numpy library is imported to calculate and transform the data collected, and what’s more, matplotlib.pyplot is used to visualize the data. The report of Problem 2 includes two parts for task 1 and task 2. Each part involves sections about code interpretation, and result evaluation. 
+
+### Task 1:
+code interpretation
+
+result evaluation
+
+### Task 2:
+code interpretation
+
+result evaluation
