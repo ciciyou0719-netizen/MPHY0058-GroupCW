@@ -15,7 +15,7 @@ The aim of Problem 1 is to calculate the heart rate automatically from the outpu
 
 This part of the analysis was carried out in Python, using the `pandas` library to load and handle the data and `matplotlib.pyplot` to plot it. First, the data was loaded with `pd.read_csv()`. Since the file has no header row, `header=None` was used so that the first measurement was not read as column names, and the columns were named "time" and "signal" with `names`. Next, the data was checked with `head()` and `len()`: it contains 913 samples recorded every 0.033 s, which corresponds to a sampling frequency of about 30 Hz over 30 s. Finally, the signal was plotted against time with `plt.plot()`, with axis labels and a title added using `plt.xlabel()`, `plt.ylabel()` and `plt.title()`, and saved with `plt.savefig()` (Figure 1).
 
-![Raw PPG signal](ppg_signal.png)
+![Raw PPG signal](images/ppg_signal.png)
 
 *Figure 1: Raw PPG signal from the optical sensor over time.*
 
@@ -23,7 +23,7 @@ Figure 1 shows a periodic signal with one peak per heartbeat, roughly once per s
 
 To make this drift visible, the baseline was estimated with a moving average, `s.rolling(60, center=True).mean()`, and then plotted in red on top of the signal, with a legend added using `plt.legend()` (Figure 2). The 60-sample window (about 2 s, or two heartbeats) was chosen because it is long enough for the peaks and troughs of each beat to cancel out, but still short enough to follow the slow drift. In addition, `center=True` averages on both sides of each point, so the baseline is not delayed.
 
-![PPG signal and baseline drift](ppg_baseline.png)
+![PPG signal and baseline drift](images/ppg_baseline.png)
 
 *Figure 2: PPG signal (blue) and its baseline estimated with a 2 s moving average (red).*
 
@@ -41,7 +41,7 @@ To perform the FFT on the signal, the `NumPy` library was used, which contains t
 
 The next step was to return the Discrete Fourier Transform sample frequencies using `np.fft.rfftfreq()`. For this, we need the number of samples in the signal, found using the `len()` function. The sampling interval was calculated by taking the mean of the difference between the time stamps of each reading: `np.mean(np.diff(t))`. Finally, the graph of the FFT of the optical sensor was plotted to show the existing frequencies and saved.
 
-![FFT of Optical Sensor Signal](fft_optical_sensor_signal.png)
+![FFT of Optical Sensor Signal](images/fft_optical_sensor_signal.png)
 
 *Figure 3: FFT of Optical Signal Sensor showing the prominent frequencies in the signal*
 
@@ -51,8 +51,22 @@ Next, the FFT and frequency values corresponding to the heart rate range were ex
 
 Finally, the focus area in the FFT, with the heart frequency shown with dashed lines using the `plt.axvline()` function, was plotted.
 
-![FFT of Optical Sensor Signal in the Heart Rate Range](fft_heart_rate_range.png)
+![FFT of Optical Sensor Signal in the Heart Rate Range](images/fft_heart_rate_range.png)
 
 *Figure 4: FFT magnitude spectrum within the selected frequency range (0.5–4.0 Hz), with the identified heart-rate frequency indicated by a red dashed line.*
 
 #### 1.2.2 Method 2: Find Peaks
+
+
+## Problem 2: Video Recording by Camera
+The heartrate can be extracted from the variation of light intensity recorded by a camera, which is based on the theory of photoplethysmography (ppg) (Mather et al., 2024). The following parts assess the python method produced to show how the data collected by camera on one’s finger can be processed and analyzed. Python library OpenCV is applied to processing the video, the Numpy library is imported to calculate and transform the data collected, and what’s more, matplotlib.pyplot is used to visualize the data. The report of Problem 2 includes two parts for task 1 and task 2. Each part involves sections about code interpretation, and result evaluation. 
+
+### Task 1:
+code interpretation
+
+result evaluation
+
+### Task 2:
+code interpretation
+
+result evaluation
