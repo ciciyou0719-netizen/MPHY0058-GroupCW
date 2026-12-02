@@ -79,9 +79,9 @@ The heartrate can be extracted from the variation of light intensity recorded by
 
 ### Task 1: Preprocessing
 
-The heart rate can estimation necessitates preprocessing, with is split into two steps - processing the video to obtain meaningful data, and processing obtained data in preperation for Task 2 methods. Before these steps, though, the first block of code encompasses all the libaries required for problem 2, including `numpy`, `videoreader`, `matplotlib.pyplot`, `cv2` and `scipy.signal`.
+The heart rate can estimation necessitates preprocessing, with is split into two steps - 1) processing the video to obtain meaningful data, and 2) processing obtained data in preperation for Task 2 methods. Before these steps, though, the first block of code encompasses all the libaries required for problem 2, including `numpy`, `videoreader`, `matplotlib.pyplot`, `cv2` and `scipy.signal`.
 
-
+The second block of code is step 1 - video processing. It begins with setting up the attributes, which involves assigning the video path to `videoOfFingerPath`, and creating an empty list `meanFrameGreyscale` to store the desired data later. To access the RGB values for each pixel in each frame of the video, `VideoReader()` is called. The `for` loop iterates throught every top level item in `VideoReader(videoOfFingerPath)`,
 
 
 result evaluation
