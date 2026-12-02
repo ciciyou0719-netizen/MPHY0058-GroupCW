@@ -61,12 +61,35 @@ Finally, the focus area in the FFT, with the heart frequency shown with dashed l
 ## Problem 2: Video Recording by Camera
 The heartrate can be extracted from the variation of light intensity recorded by a camera, which is based on the theory of photoplethysmography (ppg) (Mather et al., 2024). The following parts assess the python method produced to show how the data collected by camera on one’s finger can be processed and analyzed. Python library OpenCV is applied to processing the video, the Numpy library is imported to calculate and transform the data collected, and what’s more, matplotlib.pyplot is used to visualize the data. The report of Problem 2 includes two parts for task 1 and task 2. Each part involves sections about code interpretation, and result evaluation. 
 
-### Task 1:
+### Task 1: Preprocessing
+
+The heart rate can estimation necessitates preprocessing, with is split into two steps - processing the video to obtain meaningful data, and processing obtained data in preperation for Task 2 methods. Before these steps, though, the first block of code encompasses all the libaries required for problem 2, including `numpy`, `videoreader`, `matplotlib.pyplot`, `cv2` and `scipy.signal`.
+
+
+
+
+result evaluation
+
+![Figure of mean greyscale brightness against number of frames, with baseline drift.](images/MeanGreyscaleBrightness_BaselineDrift.png)
+
+![Figure of baseline removed mean greyscale brightness against time.](images/BaselineRemovedGreyscaleBrightness.png)
+
+
+
+### Task 2: Heart Rate Estimation
+
+#### Method 1: Find Peak
 code interpretation
 
 result evaluation
 
-### Task 2:
+![Figure of baseline removed mean greyscale brightness against time, with the mean fitting shown and the detected peaks marked.](images/BPMwithFindPeak.png)
+
+
+
+#### Method 2: FFT
 code interpretation
 
 result evaluation
+
+![Figure of the FFT of baseline removed mean greyscale brightness against time, with prevelant peaks marked.](images/BPMwithFFT.png)
