@@ -33,7 +33,7 @@ Although this drift does not come from the heartbeat, it can still bias the hear
 
 ### 1.2 Calculating the heart rate
 
-In this section, the heart rate was calculated using two different methods: using the Fast Fourier Transform (FFT) to obtain the prominent frequencies present in the signal, and finding the peaks present in the signal over time.
+In this section, the heart rate was calculated using two different approaches: the Fast Fourier Transform (FFT), which identifies the dominant frequencies in the signal (Section 1.2.1), and peak detection, which locates each heartbeat over time (Section 1.2.3). In between, Section 1.2.2 applies the same FFT to the signal after removing the baseline drift, to show how the drift affects the frequency analysis.
 
 #### 1.2.1 Method 1: FFT
 
@@ -55,7 +55,23 @@ Finally, the focus area in the FFT, with the heart frequency shown with dashed l
 
 *Figure 4: FFT magnitude spectrum within the selected frequency range (0.5–4.0 Hz), with the identified heart-rate frequency indicated by a red dashed line.*
 
-#### 1.2.2 Method 2: Find Peaks
+#### 1.2.2 Method 1.2: FFT on the detrended signal
+
+In Figure 3, the largest values of the spectrum lie at very low frequencies, most likely because of the DC level of the signal and its baseline drift, and Method 1 only works because it searches for the heart-rate peak between 0.5 and 4.0 Hz. To check that the drift is really the cause, and to see whether the heart rate can be found without choosing a range, the same FFT was applied to the signal once the drift had been removed. To do this, the baseline from Section 1.1 was subtracted from the signal (`s - baseline`), and the first and last second, where no baseline could be computed, were dropped (`dropna()`). The signal then oscillates around zero for the whole recording, while every heartbeat remains clearly visible (Figure 5).
+
+![PPG signal after removing the baseline drift](images/ppg_detrended.png)
+
+*Figure 5: PPG signal after subtracting the baseline, with the zero level shown as a red dashed line.*
+
+The FFT was computed exactly as in Method 1 (`np.fft.rfft()` and `np.fft.rfftfreq()`), except that the highest peak was now searched for across the whole spectrum. With the drift gone, the large low-frequency values disappear, and the highest peak stands out at about 0.91 Hz, which gives 54.7 BPM (Figure 6). The smaller peaks around 1.8 Hz and 2.7 Hz are simply harmonics, which appear because a PPG pulse is not a perfect sine wave.
+
+![FFT of the detrended signal](images/fft_detrended.png)
+
+*Figure 6: FFT of the detrended PPG signal, with the heart-rate peak indicated by a red dashed line.*
+
+This value matches Method 1 (55.1 BPM) within the frequency resolution of the FFT, which is about 2 BPM for a 30 s recording (1 / 30 s ≈ 0.033 Hz), so the low-frequency peak in Figure 3 does come from the DC level and the baseline drift, and the 0.5 Hz limit in Method 1 is justified. Removing the drift also means that the result no longer depends on choosing this limit, which could make a real difference for slower heart rates. An athlete at 40 BPM, for example, would have a peak at about 0.67 Hz, so close to the drift frequencies that a range starting too high could miss the heartbeat, while one starting too low could let the drift take over.
+
+#### 1.2.3 Method 2: Find Peaks
 
 
 ## Problem 2: Video Recording by Camera
