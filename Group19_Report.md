@@ -141,6 +141,8 @@ Next, `find_peak()` is called to identify peaks from the transform. The optional
 
 Finally, plotting all the information produces Figure 11.
 
+The estimation turned out to be 71.9bpm.
+
 result evaluation
 
 ![Figure of the FFT of baseline removed mean greyscale brightness against time, with prevelant peaks marked.](images/BPMwithFFT.png)
