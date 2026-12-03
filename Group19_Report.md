@@ -69,7 +69,7 @@ The FFT was computed exactly as in Method 1 (`np.fft.rfft()` and `np.fft.rfftfre
 
 *Figure 6: FFT of the detrended PPG signal, with the heart-rate peak indicated by a red dashed line.*
 
-This value matches Method 1 (55.1 BPM) within the frequency resolution of the FFT, which is about 2 BPM for a 30 s recording (1 / 30 s ≈ 0.033 Hz), so the low-frequency peak in Figure 3 does come from the DC level and the baseline drift, and the 0.5 Hz limit in Method 1 is justified. Removing the drift also means that the result no longer depends on choosing this limit, which could make a real difference for slower heart rates. An athlete at 40 BPM, for example, would have a peak at about 0.67 Hz, so close to the drift frequencies that a range starting too high could miss the heartbeat, while one starting too low could let the drift take over.
+This value matches Method 1 (55.1 BPM) within the frequency resolution of the FFT, which is about 2 BPM for a 30 s recording (1 / 30 s ≈ 0.033 Hz), so the low-frequency peak in Figure 3 does come from the DC level and the baseline drift, and the 0.5 Hz limit in Method 1 is justified. Removing the drift also means that the result no longer depends on choosing this limit, which could make a real difference for slower heart rates. An athlete at 40 BPM (Heart Attack Association, n.d.), for example, would have a peak at about 0.67 Hz, so close to the drift frequencies that a range starting too high could miss the heartbeat, while one starting too low could let the drift take over.
 
 #### 1.2.3 Method 2: Find Peaks
 
