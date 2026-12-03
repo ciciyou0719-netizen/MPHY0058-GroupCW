@@ -45,7 +45,7 @@ The next step was to return the Discrete Fourier Transform sample frequencies us
 
 *Figure 3: FFT of Optical Signal Sensor showing the prominent frequencies in the signal*
 
-It is evident from the graph that the highest magnitudes occur in the low-frequency region, possibly corresponding to the baseline drift and DC component as discussed above (Allen, 2007). The fastest heart rate is around 200bpm for 20-year-olds and decreases with age (Heart Attack Association, n.d.). Thus, it is reasonable to set 200 as an upper bound. Figure 3 shows that the second highest peak lies well within the expected heart rate frequency range. Therefore, the analysis focuses on the frequencies between 0.5 Hz and 10/3 Hz (corresponding to 30 BPM and 200 BPM) using `heart_rate_range = (frequencies >= 0.5) & (frequencies <= 10/3)`, and finds the highest peak in that range.
+It is evident from the graph that the highest magnitudes occur in the low-frequency region, possibly corresponding to the baseline drift and DC component as discussed above (Allen, 2007). The fastest heart rate is around 200bpm for 20-year-olds and decreases with age, whereas the resting heart rate can be as low as 40bpm (Heart Attack Association, n.d.). To account for individual physiological variability and avoid unnecessarily excluding potential heart-rate components, it is reasonable to set the range to 30–220 BPM. Therefore, the analysis focuses on the frequencies between 0.5 Hz and 3.5 Hz (corresponding to 30 BPM and 210 BPM) using `heart_rate_range = (frequencies >= 0.5) & (frequencies <= 3.5)`, and finds the highest peak in that range. The second highest peak lies well within that frequency range. 
 
 Next, the FFT and frequency values corresponding to the heart rate range were extracted. `np.argmax()` was used to find the index of the maximum magnitude in the range in the next step. This was used to find the frequency associated with the heart rate using `heart_rate_frequencies[heart_rate_index]` and calculate the heart rate using by multiplying the frequency by 60. The calculated heart rate was displayed to 1 decimal place: 55.1 BPM.
 
@@ -53,11 +53,11 @@ Finally, the focus area in the FFT, with the heart frequency shown with dashed l
 
 ![FFT of Optical Sensor Signal in the Heart Rate Range](images/fft_heart_rate_range.png)
 
-*Figure 4: FFT magnitude spectrum within the selected frequency range (0.5–10/3 Hz), with the identified heart-rate frequency indicated by a red dashed line.*
+*Figure 4: FFT magnitude spectrum within the selected frequency range (0.5–3.5 Hz), with the identified heart-rate frequency indicated by a red dashed line.*
 
 #### 1.2.2 Method 1.2: FFT on the detrended signal
 
-In Figure 3, the largest values of the spectrum lie at very low frequencies, most likely because of the DC level of the signal and its baseline drift, and Method 1 only works because it searches for the heart-rate peak between 0.5 and 10/3 Hz. To check that the drift is really the cause, and to see whether the heart rate can be found without choosing a range, the same FFT was applied to the signal once the drift had been removed. To do this, the baseline from Section 1.1 was subtracted from the signal (`s - baseline`), and the first and last second, where no baseline could be computed, were dropped (`dropna()`). The signal then oscillates around zero for the whole recording, while every heartbeat remains clearly visible (Figure 5).
+In Figure 3, the largest values of the spectrum lie at very low frequencies, most likely because of the DC level of the signal and its baseline drift, and Method 1 only works because it searches for the heart-rate peak between 0.5 and 3.5 Hz. To check that the drift is really the cause, and to see whether the heart rate can be found without choosing a range, the same FFT was applied to the signal once the drift had been removed. To do this, the baseline from Section 1.1 was subtracted from the signal (`s - baseline`), and the first and last second, where no baseline could be computed, were dropped (`dropna()`). The signal then oscillates around zero for the whole recording, while every heartbeat remains clearly visible (Figure 5).
 
 ![PPG signal after removing the baseline drift](images/ppg_detrended.png)
 
