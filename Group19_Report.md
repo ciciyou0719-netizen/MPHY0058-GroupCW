@@ -159,6 +159,8 @@ result evaluation
 
 **Enzo Zafrani:** I used Claude by Anthropic (Claude Opus 5.5) to help me understand the coursework and the key concepts involved. The analysis and decisions in Sections 1.1 and 1.2.2 were my own. Claude helped me write and correct my code, gave feedback on and improved my draft of Section 1.1 and Section 1.2.2. I reviewed, checked and understood all the content before submission.
 
+**Charis You** GPT-6 Luna was used to assist Git branch merging and pushing issues. Gemini 4 Hydrogen was used to assist research, such as method documentations and avaliable methods for a certain function.
+
 ## References
 Heart Attack Association. (n.d.). Target Heart Rates Chart. Retrieved December 3, 2026, from https://www.heart.org/en/healthy-living/exercise-and-physical-activity/fitness-basics/target-heart-rates?googsrc=ai-uk
 
