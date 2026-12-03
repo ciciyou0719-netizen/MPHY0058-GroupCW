@@ -167,8 +167,3 @@ Allen, J. (2007). Photoplethysmography and its application in clinical physiolog
 Mather, J. D., Hayes, L. D., Mair, J. L., & Sculthorpe, N. F. (2024). Validity of resting heart rate derived from contact-based smartphone photoplethysmography compared with electrocardiography: a scoping review and checklist for optimal acquisition and reporting. Frontiers in Digital Health, 6, 1326511. https://doi.org/10.3389/FDGTH.2024.1326511/TEXT
 
 Scully, C. G., Lee, J., Meyer, J., Gorbach, A. M., Granquist-Fraser, D., Mendelson, Y., & Chon, K. H. (2012). Physiological parameter monitoring from optical recordings with a mobile phone. IEEE Transactions on Biomedical Engineering, 59(2), 303–306. https://doi.org/10.1109/TBME.2011.2163157
-
-
-## AI Declaration
-
-**Enzo Zafrani:** I used Claude by Anthropic (Claude Opus 5.5) to help me understand the coursework and the key concepts involved. The analysis and decisions in Sections 1.1 and 1.2.2 were my own. Claude helped me write and correct my code, gave feedback on and improved my draft of Section 1.1 and Section 1.2.2. I reviewed, checked and understood all the content before submission.s
