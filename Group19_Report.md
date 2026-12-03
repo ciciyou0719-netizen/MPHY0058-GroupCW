@@ -45,7 +45,7 @@ The next step was to return the Discrete Fourier Transform sample frequencies us
 
 *Figure 3: FFT of Optical Signal Sensor showing the prominent frequencies in the signal*
 
-It is evident from the graph that the highest magnitudes occur in the low-frequency region, possibly corresponding to the baseline drift and DC component as discussed above (Allen, 2007). The second highest peak lies well within the expected heart rate frequency range. Therefore, the analysis focuses on the frequencies between 0.5 Hz and 4.0 Hz (corresponding to 30 BPM and 240 BPM) using `heart_rate_range = (frequencies >= 0.5) & (frequencies <= 4.0)`, and finding the highest peak in that range.
+It is evident from the graph that the highest magnitudes occur in the low-frequency region, possibly corresponding to the baseline drift and DC component as discussed above (Allen, 2007). The fastest heart rate is around 200bpm for 20-year-olds and decreases with age (Heart Attack Association, n.d.). Thus, it is reasonable to set 200 as an upper bound. Figure 3 shows that the second highest peak lies well within the expected heart rate frequency range. Therefore, the analysis focuses on the frequencies between 0.5 Hz and 10/3 Hz (corresponding to 30 BPM and 200 BPM) using `heart_rate_range = (frequencies >= 0.5) & (frequencies <= 4.0)`, and finds the highest peak in that range.
 
 Next, the FFT and frequency values corresponding to the heart rate range were extracted. `np.argmax()` was used to find the index of the maximum magnitude in the range in the next step. This was used to find the frequency associated with the heart rate using `heart_rate_frequencies[heart_rate_index]` and calculate the heart rate using by multiplying the frequency by 60. The calculated heart rate was displayed to 1 decimal place: 55.1 BPM.
 
@@ -73,7 +73,7 @@ This value matches Method 1 (55.1 BPM) within the frequency resolution of the FF
 
 #### 1.2.3 Method 2: Find Peaks
 
-Unlike the FFT method, peak detection calculates heart rate from time intervals between individual heartbeats. For this method, scipy.signal.find_peaks() was applied directly to the original optical sensor data. As the function measures the minimum distance between peaks in samples rather than seconds, the average sampling interval was first calculated using np.mean(np.diff(t)).
+Unlike the FFT method, peak detection calculates heart rate from time intervals between individual heartbeats. For this method, `scipy.signal.find_peaks()` was applied directly to the original optical sensor data. As the function measures the minimum distance between peaks in samples rather than seconds, the average sampling interval was first calculated using `np.mean(np.diff(t))`.
 
 To avoid detecting many peaks from a single heartbeat, a minimum separation was set using a provisional upper heart rate of 180 BPM. This corresponds to roughly 0.33 seconds or 10 samples. Since the signal also showed baseline drift, peak prominence was used instead of a fixed amplitude threshold, making detection less sensitive to changes in the overall signal level.
 
@@ -83,10 +83,10 @@ Several prominence thresholds were tested to find a suitable value. At 0.5, the 
 ![Optical sensor signal with detected peaks](images/ppg_find_peaks.png)
 *Figure 7: Optical sensor signal with detected peaks marked in red, using a prominence threshold of 2.0.*
 
-The 27 detected peaks gave 26 intervals between consecutive heartbeats, calculated using np.diff() on their corresponding timestamps. The average interval was approximately 1.08 seconds, giving an estimated heart rate of 55.5 BPM by dividing 60 by this value. This was close to the FFT estimate of 55.1 BPM. Although both methods produced similar results, the selected prominence threshold was based on this recording specifically, so it may need adjustment for other signals.
+The 27 detected peaks gave 26 intervals between consecutive heartbeats, calculated using `np.diff()` on their corresponding timestamps. The average interval was approximately 1.08 seconds, giving an estimated heart rate of 55.5 BPM by dividing 60 by this value. This was close to the FFT estimate of 55.1 BPM. Although both methods produced similar results, the selected prominence threshold was based on this recording specifically, so it may need adjustment for other signals.
 
 ## Problem 2: Video Recording by Camera
-The heartrate can be extracted from the variation of light intensity recorded by a camera, which is based on the theory of photoplethysmography (ppg) (Mather et al., 2024). The following parts assess the python method produced to show how the data collected by camera on one’s finger can be processed and analyzed. Python library OpenCV is applied to processing the video, the Numpy library is imported to calculate and transform the data collected, and what’s more, matplotlib.pyplot is used to visualize the data. The report of Problem 2 includes two parts for task 1 and task 2. Each part involves sections about code interpretation, and result evaluation. 
+The heartrate can be extracted from the variation of light intensity recorded by a camera, which is based on the theory of photoplethysmography (ppg) (Mather et al., 2024). The following parts assess the python method produced to show how the data collected by camera on one’s finger can be processed and analyzed. Python library OpenCV is applied to processing the video, the `Numpy` library is imported to calculate and transform the data collected, and what’s more, `matplotlib.pyplot` is used to visualize the data. The report of Problem 2 includes two parts for task 1 and task 2. Each part involves sections about code interpretation, and result evaluation. 
 
 ### Task 1: Preprocessing
 
