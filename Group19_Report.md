@@ -87,13 +87,17 @@ The third block of code is step 2 - data processing. To begin, the list `meanFra
 
 
 result evaluation
+
 ![Figure of mean greyscale brightness against number of frames](images/MeanGreyscaleBrightness.png)
+
 *Figure 7*
 
 ![Figure of mean greyscale brightness against number of frames, with baseline drift.](images/MeanGreyscaleBrightness_BaselineDrift.png)
+
 *Figure 8*
 
 ![Figure of baseline removed mean greyscale brightness against time.](images/BaselineRemovedGreyscaleBrightness.png)
+
 *Figure 9*
 
 
@@ -104,7 +108,8 @@ code interpretation
 
 result evaluation
 
-![Figure of baseline removed mean greyscale brightness against time, with the mean fitting shown and the detected peaks marked.](images/BPMwithFindPeak.png)
+![Figure of baseline removed mean greyscale brightness against time, with the zero baseline shown and the detected peaks marked.](images/BPMwithFindPeak.png)
+
 *Figure 10*
 
 
@@ -114,4 +119,5 @@ code interpretation
 result evaluation
 
 ![Figure of the FFT of baseline removed mean greyscale brightness against time, with prevelant peaks marked.](images/BPMwithFFT.png)
+
 *Figure 11*
