@@ -99,7 +99,13 @@ The third block of code is step 2 - data processing. To begin, the list `meanFra
 Plotting the baseline along with the data gives Figure 7. Finally, the baseline drift was subtracted from the data, producing Figure 8.
 
 
-result evaluation
+#### result evaluation
+In Task 1, three figures are produced to show ‘data extracted’, ‘original baseline’, and ‘removed baseline’ relatively. 
+
+The slow decreasing trend marked in Figure 8 represents a background variation caused by external factors such as respiration change, body motion and drug use, etc. (Park et al., 2022). As the result of removing this trend shown in Figure 8 and figure 9, the waveform is well reserved, and the peaks we used to figure out heartbeats are more visible comparing to Figure 7. What’s more, it also improves the visibility of details in wave fluctuations, as a small dip can be observed and followed by continuous rise until the next peak. 
+
+For better visualization, increasing the resolution of time axis and narrow the range of x-axis could be helpful. Other possible noises are not reduced by coding like baseline drift. In terms of coding selection, function pad () is to address the edge artifacts caused by convolve (), however, different methods for dealing with baseline drift could be tested and compared in the future. 
+
 
 ![Figure of mean greyscale brightness against number of frames](images/MeanGreyscaleBrightness.png)
 
