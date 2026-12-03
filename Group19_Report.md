@@ -169,6 +169,8 @@ result evaluation
 
 **Victor Culverwell:** I used ChatGPT by OpenAI (GPT-6) to clarify concepts, discuss methodological approaches and provide feedback on my code and written explanations for the Introduction and Section 1.2.3. ChatGPT also assisted with troubleshooting Python and Git push/pull issues. The analysis, parameter selection, interpretation of results and final decisions were my own, with AI used as a supporting tool throughout. I reviewed and understood all content before submission.
 
+**Yusufboy Yusupov:**  ChatGPT by OpenAI (GPT-6.2) was used to assist with Git push and pull operations, commit message issues, clarify technical concepts, and provide feedback on my explanations in the report Section 1.2.1. The decisions and analysis in Section 1.2.1 were my own work. GitHub Copilot was used within Visual Studio Code solely to improve the wording and clarity of code comments and explain errors in my code.
+
 ## References
 Heart Attack Association. (n.d.). Target Heart Rates Chart. Retrieved December 3, 2026, from https://www.heart.org/en/healthy-living/exercise-and-physical-activity/fitness-basics/target-heart-rates?googsrc=ai-uk
 
