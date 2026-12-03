@@ -114,10 +114,18 @@ result evaluation
 
 ### Task 2: Heart Rate Estimation
 
-#### Method 1: Find Peak
-code interpretation
+#### Method 1: Find Peak Direcly
+This method involves finding peaks directly from baseline removed mean greyscale data by calling `find_peaks()`. However, it is expected that peaks of noises or small fluctuations such as the early diastole phase of the cardiac cycle could be falsely detected as a heartbeat. Hence, two optional arguments are used to mitigate this - `distance` and `prominance`. 
 
-result evaluation
+The fastest heart rate is around 200bpm for 20-year-olds, and decreases with age (Heart Attack Association, n.d.). Thus, it is reasonable to set 200 as an upper bound, attributed to `maxBpm`, and only peaks such that the resulting heart rate is less than this limit would be detected. This is achieved by setting `distance` as `fps * 60 / maxBpm`. 
+
+The most prominant peaks in greyscale values represent the brightest frames of the video, corresponding to the late diastole phases, where the heart is filled with blood right before it pumps. For any peak to be considered as a beat, the subsequent data points must have dropped to below the zero baseline. Therefore, by using `np.max()` , the maximum positive value, which is also the minimum distance a peak must drop to to be considered as a beat, is found. This value is attributed to `MaxPositiveValue` which is set as the `prominence`.
+
+After the peaks are found, `np.mean(np.diff(peak))` is used to find the mean of the frame differences between each peak. So that divided by `fps` produces the mean of the time differences in seconds. Dividing the mean difference by 60 seconds produces the heart rate estimation. Note that we do not opt to divide the length of the video by the number of peaks. This is because there could be incomplete beats on the edge of the video, making the estimation lower than reality.
+  
+Finally, `np.zero()` was called to create an array of zeros for illustation, and Figure 10 is obtained.
+
+The estimation turned out to be 71.9bpm.
 
 ![Figure of baseline removed mean greyscale brightness against time, with the zero baseline shown and the detected peaks marked.](images/BPMwithFindPeak.png)
 
@@ -125,10 +133,13 @@ result evaluation
 
 
 #### Method 2: FFT
-code interpretation
+
 
 result evaluation
 
 ![Figure of the FFT of baseline removed mean greyscale brightness against time, with prevelant peaks marked.](images/BPMwithFFT.png)
 
 *Figure 11*
+
+## References
+Heart Attack Association. (n.d.). Target Heart Rates Chart. Retrieved December 3, 2026, from https://www.heart.org/en/healthy-living/exercise-and-physical-activity/fitness-basics/target-heart-rates?googsrc=ai-uk
