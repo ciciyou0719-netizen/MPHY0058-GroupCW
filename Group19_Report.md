@@ -1,11 +1,11 @@
 ## Introduction
-Heart-rate monitoring provides useful physiological information, and smartphone cameras offer a potentially accessible, low-cost alternative to dedicated monitoring devices. Mather et al. (2024) reported strong correlations (*r* = 0.98–1.00) between smartphone-derived resting heart rate and electrocardiography (ECG), however these findings were mostly taken under controlled lab conditions and therefore further real-world validation is needed to increase confidence of PPG usage in clinical settings.
+Photoplethysmography (PPG) is a non-invasive optical technique used to monitor changes in blood volume within tissue by measuring how light intensity varies across that tissue. These variations produce a signal with two main components: a pulsatile AC component associated with the cardiac cycle and a more slowly varying DC baseline (Allen, 2007). By analysing the periodic changes in this signal, heart rate can be estimated.
 
-Photoplethysmography or PPG is a non-invasive optical technique that can detect variations in light intensity associated with changes in blood volume within tissue. The resulting signal conists of 2 components: a pulsatile AC component associated with heartbeats and a slowly varying DC baseline (Allen, 2007).
+As these changes in light intensity can also be recorded using a smartphone camera, PPG has potential applications beyond optical sensors. Scully et al. (2012) demonstrated this by analysing changes in fingertip colour intensity recorded using a mobile phone to estimate heart rate and other physiological parameters.
 
-Smartphone cameras can also capture these variations. Scully et al. (2012) demonstrated how averaging green-channel pixel intensities across successive video frames of a fingertip produces a time-varying signal suitable for estimating the participants' heart-rate with potential application for taking other readings too, such as oxygen saturation or respiratory rate.
+The accessibility and relatively low cost of smartphones make this approach particularly attractive. Mather et al. (2024) reviewed studies comparing smartphone-derived resting heart rate with electrocardiography (ECG), reporting strong correlations between measurements. However, much of this evidence comes from controlled conditions, highlighting the need for further real-world validation before wider clinical use can be implemented.
 
-This coursework uses Python to analyse optical-sensor measurements and grayscaled video frames by generating time-series plots and estimating heart rate from both technique data sources.
+This coursework explores both approaches by analysing optical-sensor data and fingertip video recordings using Python. Heart rate is estimated through frequency analysis (FFT) and peak detection, allowing the two methods and their corresponding results to be compared.
 
 ## Problem 1: Optical sensor
 
@@ -73,6 +73,17 @@ This value matches Method 1 (55.1 BPM) within the frequency resolution of the FF
 
 #### 1.2.3 Method 2: Find Peaks
 
+Unlike the FFT method, peak detection calculates heart rate from time intervals between individual heartbeats. For this method, scipy.signal.find_peaks() was applied directly to the original optical sensor data. As the function measures the minimum distance between peaks in samples rather than seconds, the average sampling interval was first calculated using np.mean(np.diff(t)).
+
+To avoid detecting many peaks from a single heartbeat, a minimum separation was set using a provisional upper heart rate of 180 BPM. This corresponds to roughly 0.33 seconds or 10 samples. Since the signal also showed baseline drift, peak prominence was used instead of a fixed amplitude threshold, making detection less sensitive to changes in the overall signal level.
+
+Several prominence thresholds were tested to find a suitable value. At 0.5, the algorithm detected 31 peaks, including several smaller fluctuations that did not appear to correspond to heartbeats upon visualisation. Increasing the prominence to 1.0 reduced this to 28 peaks but one additional small fluctuation was still seen. Finally at a prominence of 2.0, 27 peaks were detected, which excluded the smaller fluctuations while retaining the main pulse peaks, as shown in Figure 7.
+
+
+![Optical sensor signal with detected peaks](images/ppg_find_peaks.png)
+*Figure 7: Optical sensor signal with detected peaks marked in red, using a prominence threshold of 2.0.*
+
+The 27 detected peaks gave 26 intervals between consecutive heartbeats, calculated using np.diff() on their corresponding timestamps. The average interval was approximately 1.08 seconds, giving an estimated heart rate of 55.5 BPM by dividing 60 by this value. This was close to the FFT estimate of 55.1 BPM. Although both methods produced similar results, the selected prominence threshold was based on this recording specifically, so it may need adjustment for other signals.
 
 ## Problem 2: Video Recording by Camera
 The heartrate can be extracted from the variation of light intensity recorded by a camera, which is based on the theory of photoplethysmography (ppg) (Mather et al., 2024). The following parts assess the python method produced to show how the data collected by camera on one’s finger can be processed and analyzed. Python library OpenCV is applied to processing the video, the Numpy library is imported to calculate and transform the data collected, and what’s more, matplotlib.pyplot is used to visualize the data. The report of Problem 2 includes two parts for task 1 and task 2. Each part involves sections about code interpretation, and result evaluation. 
