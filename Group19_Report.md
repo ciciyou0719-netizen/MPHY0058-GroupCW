@@ -79,17 +79,22 @@ The heartrate can be extracted from the variation of light intensity recorded by
 
 ### Task 1: Preprocessing
 
-The heart rate can estimation necessitates preprocessing, with is split into two steps - 1) processing the video to obtain meaningful data, and 2) processing obtained data in preperation for Task 2 methods. Before these steps, though, the first block of code encompasses all the libaries required for problem 2, including `numpy`, `videoreader`, `matplotlib.pyplot`, `cv2` and `scipy.signal`.
+The heart rate can estimation necessitates preprocessing, with is split into two steps - 1) processing the video to obtain meaningful data, and 2) processing obtained data in preperation for Task 2 methods. Before these steps, though, the first block of code imports all the libaries or methods required for problem 2, including packages `numpy`, `matplotlib.pyplot`, `cv2`, and methods `find_peaks`, `VideoReader`.
 
-The second block of code is step 1 - video processing. It begins with setting up the attributes, which involves assigning the video path to `videoOfFingerPath`, and creating an empty list `meanFrameGreyscale` to store the desired data later. To access the RGB values for each pixel in each frame of the video, `VideoReader()` is called. The `for` loop iterates throught every top level item in `VideoReader(videoOfFingerPath)`,
+The second block of code is step 1 - video processing. It begins with setting up the attributes, which involves assigning the video path to `videoOfFingerPath`, and creating an empty list `meanFrameGreyscale` to store the desired data later. What follows is a `for` loop, iterating throught every frame stored in the video reader object created by `VideoReader(videoOfFingerPath)`. By using `np.mean()`, for each frame, mean was taken across the R, G and B channels (enabled by passing the optional argument `axis=2`), then across the entire frame. The final mean value is considered the mean greyscale value, and is added to `meanFrameGreyscale` in each iteration. Finally, `plt.plot()` and other relevant pyplot methods are used to produce Figure 7.
+
+The third block of code is step 2 - data processing. To begin, the list `meanFrameGreyscale` is transformed into a numpy array to decrease memory usage and speed up processing. Then, methods from the cv2 library are used to obtain the framerate, assigned to the attribute `fps`. It can be discerned from Figure 7 that background lighting creates a fluctuating baseline on top of the detected pulses, potentially interfering with heart rate estimation, as demonstrated in section 1.2.2. Therefore, by calling `np.convolve()`, a convolution is performed between an array containing the weight of each data point, and a version of `meanFrameGreyscale` extended to reduce edge artefacts. The convolution window is chosen to be around 3 seconds... **INSERT EXPLANATION FOR WHY 3 SECONDS WINDOW** Plotting the baseline along with the data gives Figure 7. Finally, the baseline drift was subtracted from the data, producing Figure 8.
 
 
 result evaluation
+![Figure of mean greyscale brightness against number of frames](images/MeanGreyscaleBrightness.png)
+*Figure 7*
 
 ![Figure of mean greyscale brightness against number of frames, with baseline drift.](images/MeanGreyscaleBrightness_BaselineDrift.png)
+*Figure 8*
 
 ![Figure of baseline removed mean greyscale brightness against time.](images/BaselineRemovedGreyscaleBrightness.png)
-
+*Figure 9*
 
 
 ### Task 2: Heart Rate Estimation
@@ -100,7 +105,7 @@ code interpretation
 result evaluation
 
 ![Figure of baseline removed mean greyscale brightness against time, with the mean fitting shown and the detected peaks marked.](images/BPMwithFindPeak.png)
-
+*Figure 10*
 
 
 #### Method 2: FFT
@@ -109,3 +114,4 @@ code interpretation
 result evaluation
 
 ![Figure of the FFT of baseline removed mean greyscale brightness against time, with prevelant peaks marked.](images/BPMwithFFT.png)
+*Figure 11*
