@@ -43,7 +43,7 @@ To make this drift visible, the baseline was estimated with a moving average, `s
 
 *Figure 2: PPG signal (blue) and its baseline estimated with a 2 s moving average (red).*
 
-As expected, Figure 2 confirms that the baseline drops from about 28 to 19 a.u. in the first 5 s and dips to about 15 a.u. around 16–18 s. This is likely due to the sensor settling at the start, and to breathing or changes in finger pressure afterwards.
+As expected, Figure 2 confirms that the baseline drops from about 28 to 19 a.u. (arbitrary units) in the first 5 s and dips to about 15 a.u. around 16–18 s. This is likely due to the sensor settling at the start, and to breathing or changes in finger pressure afterwards.
 
 Although this drift does not come from the heartbeat, it can still bias the heart-rate estimate: on the one hand, it adds large low-frequency components to the spectrum; on the other hand, it makes a fixed amplitude threshold unreliable for detecting beats. Therefore, the two methods in Section 1.2 are designed to deal with it: the FFT method only searches for the heart-rate peak above 0.5 Hz, while the peak detection method uses peak prominence, which is measured relative to the surrounding troughs and is therefore not affected by changes in signal level. Finally, comparing the two methods allows the heart-rate estimate to be cross-checked.
 
