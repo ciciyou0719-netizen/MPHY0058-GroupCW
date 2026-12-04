@@ -1,3 +1,19 @@
+# MPHY0058 – Introduction to Programming in Biomedical Engineering
+
+## Group Coursework: Signal and Image Processing – Group 19
+
+| Name | GitHub username |
+|---|---|
+| Enzo Zafrani | enzo-27 |
+| Charis You | ciciyou0719-netizen |
+| Victor Culverwell | VCulverwell |
+| Yusufboy Yusupov | YYusupov |
+| Jessica Wang | jessicaw159478-ux |
+
+**GitHub repository:** https://github.com/ciciyou0719-netizen/MPHY0058-GroupCW.git
+
+The work was divided equally between all group members, with each member responsible for specific sections of the code and the report.
+
 ## Introduction
 Photoplethysmography (PPG) is a non-invasive optical technique used to monitor changes in blood volume within tissue by measuring how light intensity varies across that tissue. These variations produce a signal with two main components: a pulsatile AC component associated with the cardiac cycle and a more slowly varying DC baseline (Allen, 2007). By analysing the periodic changes in this signal, heart rate can be estimated.
 
