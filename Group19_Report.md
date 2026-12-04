@@ -1,3 +1,20 @@
+<style>
+  body { font-size: 14px; }
+  h1 { font-size: 24px; }
+  code { font-size: 12px; }
+  img { max-width: 60%; } /* Optional: resizes all images at once */
+</style>
+
+<style>
+  figcaption {
+    font-size: 11pt;
+    font-style: italic;
+    color: #555;
+    margin-top: 6px;
+    text-align: center;
+  }
+</style>
+
 # MPHY0058 – Introduction to Programming in Biomedical Engineering
 
 ## Group Coursework: Signal and Image Processing – Group 19
@@ -13,6 +30,8 @@
 **GitHub repository:** https://github.com/ciciyou0719-netizen/MPHY0058-GroupCW.git
 
 The work was divided equally between all group members, with each member responsible for specific sections of the code and the report.
+
+<div style="page-break-after: always;"></div>
 
 ## Introduction
 Photoplethysmography (PPG) is a non-invasive optical technique used to monitor changes in blood volume within tissue by measuring how light intensity varies across that tissue. These variations produce a signal with two main components: a pulsatile AC component associated with the cardiac cycle and a more slowly varying DC baseline (Allen, 2007). By analysing the periodic changes in this signal, heart rate can be estimated.
@@ -43,7 +62,7 @@ To make this drift visible, the baseline was estimated with a moving average, `s
 
 *Figure 2: PPG signal (blue) and its baseline estimated with a 2 s moving average (red).*
 
-As expected, Figure 2 confirms that the baseline drops from about 28 to 19 a.u. (arbitrary units) in the first 5 s and dips to about 15 a.u. around 16–18 s. This is likely due to the sensor settling at the start, and to breathing or changes in finger pressure afterwards.
+As expected, Figure 2 confirms that the baseline drops from about 28 to 19 a.u. (arbitary unit) in the first 5 s and dips to about 15 a.u. around 16–18 s. This is likely due to the sensor settling at the start, and to breathing or changes in finger pressure afterwards.
 
 Although this drift does not come from the heartbeat, it can still bias the heart-rate estimate: on the one hand, it adds large low-frequency components to the spectrum; on the other hand, it makes a fixed amplitude threshold unreliable for detecting beats. Therefore, the two methods in Section 1.2 are designed to deal with it: the FFT method only searches for the heart-rate peak above 0.5 Hz, while the peak detection method uses peak prominence, which is measured relative to the surrounding troughs and is therefore not affected by changes in signal level. Finally, comparing the two methods allows the heart-rate estimate to be cross-checked.
 
@@ -101,7 +120,7 @@ Several prominence thresholds were tested to find a suitable value. At 0.5, the 
 
 The 27 detected peaks gave 26 intervals between consecutive heartbeats, calculated using `np.diff()` on their corresponding timestamps. The average interval was approximately 1.08 seconds, giving an estimated heart rate of 55.5 BPM by dividing 60 by this value. This was close to the FFT estimate of 55.1 BPM. Although both methods produced similar results, the selected prominence threshold was based on this recording specifically, so it may need adjustment for other signals.
 
-### 1.3 Results evaluation
+### 1.3 Results Evaluation
 
 The three estimates (Sections 1.2.1, 1.2.2 and 1.2.3) gave very similar heart rates: 55.1 BPM, 54.7 BPM and 55.5 BPM. As shown above, the maximum difference between these values is less than 1 BPM, which is smaller than the frequency resolution of the FFT (about 2 BPM, see Section 1.2.2), so the difference is not significant. The agreement between the three estimates therefore shows that the resulting heart rate of about 55 BPM is a reliable and realistic value for an adult at rest.
 
@@ -121,7 +140,7 @@ The third block of code is step 2 - data processing. To begin, the list `meanFra
 Plotting the baseline along with the data gives Figure 7. Finally, the baseline drift was subtracted from the data, producing Figure 8.
 
 
-#### Result evaluation
+#### Result Evaluation
 In Task 1, three figures are produced to show ‘data extracted’, ‘original baseline’, and ‘removed baseline’ relatively. 
 
 The slow decreasing trend marked in Figure 8 represents a background variation caused by external factors such as respiration change, body motion and drug use, etc. (Park et al., 2022). As the result of removing this trend shown in Figure 8 and figure 9, the waveform is well reserved, and the peaks we used to figure out heartbeats are more visible comparing to Figure 7. What’s more, it also improves the visibility of details in wave fluctuations, as a small dip can be observed and followed by continuous rise until the next peak. 
@@ -129,18 +148,14 @@ The slow decreasing trend marked in Figure 8 represents a background variation c
 For better visualization, increasing the resolution of time axis and narrow the range of x-axis could be helpful. Other possible noises are not reduced by coding like baseline drift. In terms of coding selection, function pad () is to address the edge artifacts caused by convolve (), however, different methods for dealing with baseline drift could be tested and compared in the future. 
 
 
-![Figure of mean greyscale brightness against number of frames](images/MeanGreyscaleBrightness.png)
+<img src="images/MeanGreyscaleBrightness.png" style="width: 45%;" alt="Figure of mean greyscale brightness against number of frames">
+<img src="images/MeanGreyscaleBrightness_BaselineDrift.png" style="width: 45%;" alt="Figure of mean greyscale brightness against number of frames, with baseline drift.">
 
-*Figure 7: signal collected*
+*Figure 7: signal collected;     Figure 8: signal collected (blue) and estimated baseline (orange)*
 
-![Figure of mean greyscale brightness against number of frames, with baseline drift.](images/MeanGreyscaleBrightness_BaselineDrift.png)
+<img src="images/BaselineRemovedGreyscaleBrightness.png" style="float: left; width: 45%; margin-left: 15px; margin-bottom: 10px;" alt="Figure of baseline removed mean greyscale brightness against time.">
 
-*Figure 8: signal collected (blue) and estimated baseline (orange)*
-
-![Figure of baseline removed mean greyscale brightness against time.](images/BaselineRemovedGreyscaleBrightness.png)
-
-*Figure 9: signal collected after baseline removed *
-
+*Figure 9: signal collected after baseline removed*
 
 ### Task 2: Heart Rate Estimation
 
@@ -157,13 +172,12 @@ Finally, `np.zero()` was called to create an array of zeros for illustation, and
 
 The estimation turned out to be 71.9bpm.
 
-![Figure of baseline removed mean greyscale brightness against time, with the zero baseline shown and the detected peaks marked.](images/BPMwithFindPeak.png)
-
-*Figure 10: signal detected with baseline removed (blue), peaks (red dot) and zero baseline (red line) *
-
-
 #### Method 2: FFT
 This method uses FFT to find the constitutive frequencies of the processed greyscale signal. To begin, sample frequency bins is created by calling `np.fft.rfftfreq(N, d= 1/fps)`. The argument `N` is the number of samples found by calling `len(removedBaseline)`; `d = 1/fps` is the space between each sample frequency, the inverse of the sample rate (which is the same as frames per second in this case). This returns `N//2 + 1` nonnegative frequencies, used in association with `np.fft.rfft(removedBaseline)` which returns frequency intensities also only on the nonnegative side. To convert these complex intensities to a real magnitude, `np.abs()` is called. This magnitude is multiplied by 2 to include the discarded negative side, and divided by `N` to represent the amplitude contributing to only one sample. (This scaling is not required for heart rate estimation but useful when trying to comprehend the output figure.)
+
+<img src="images/BPMwithFindPeak.png" style="float: left; width: 45%; margin-left: 15px; margin-bottom: 10px;" alt="Figure of baseline removed mean greyscale brightness against time, with the zero baseline shown and the detected peaks marked.">
+
+*Figure 10: signal detected with baseline removed (blue), peaks (red dot) and zero baseline (red line)*
 
 Next, `find_peak()` is called to identify peaks from the transform. The optional argument `prominence` is set to be 20% of the highest amplitude. As such, noise is less likely to be selected, but certain secondary peaks may still be observed for reference. The assumption is that the first of all detected peaks would be used for heart rate estimation, since it is less likely that higher frequency noise would be prominent. In case of a faulty detection, it is always possible to check the graph manually. Therefore, the zeroth element is chosen from the detected peaks, and `bpm = 60 * freq[peak_indices[0]]` is used to calculate the heart rate.
 
@@ -171,20 +185,22 @@ Finally, plotting all the information produces Figure 11.
 
 The estimation turned out to be 71.9bpm.
 
-#### Result evaluation
+<img src="images/BPMwithFFT.png" style="float: left; width: 45%; margin-left: 15px; margin-bottom: 10px;" alt="Figure of the FFT of baseline removed mean greyscale brightness against time, with prevelant peaks marked.">
+
+*Figure 11: FFT of the signal (blue) with peaks (red dots)*
+
+#### Result Evaluation
 In figure 10, the number of peaks marked by red dots is considered as heartbeat estimation. When it comes to figure 11 produced based on FFT, the first peak is taken to calculate heartbeat. In terms of visibility, peaks of the amplitude are mainly showing the frequency composition of the signal separately based on FFT, and method 1 tends to present a more continuous variation of data collected. 
 
 The number of heartbeats acquired from method 1 and 2 are identical, which is 71.9 bpm. Baseline drift is removed by the same coding method in both, and optional argument is set to decrease any other possible noises in detection. However, for noises that are over our set prominence, they may still limit the accuracy. Also, the edge artefacts and its correction in coding for removing baseline drift may still affect the accuracy and reliability. 
 
-![Figure of the FFT of baseline removed mean greyscale brightness against time, with prevelant peaks marked.](images/BPMwithFFT.png)
-
-*Figure 11: FFT of the signal (blue) with peaks (red dots) *
+<div style="page-break-after: always;"></div>
 
 ## AI Declaration
 
 **Enzo Zafrani:** I used Claude by Anthropic (Claude Opus 5.5) to help me understand the coursework and the key concepts involved. The analysis and decisions in Sections 1.1, 1.2.2 and 1.3 were my own. Claude helped me write and correct my code, gave feedback on and improved my drafts of Sections 1.1 and 1.3, and helped me draft Section 1.2.2. I reviewed, checked and understood all the content before submission.
 
-**Charis You:** GPT-6 Luna was used to assist Git branch merging and pushing issues. Gemini 4 Hydrogen was used to assist research, such as method documentations and avaliable methods for a certain function.
+**Charis You:** GPT-6 Luna was used to assist Git branch merging and pushing issues. Gemini 4 Hydrogen was used to assist research, such as method documentations and avaliable methods for a certain function, as well as markdown formatting.
 
 **Victor Culverwell:** I used ChatGPT by OpenAI (GPT-6) to clarify concepts, discuss methodological approaches and provide feedback on my code and written explanations for the Introduction and Section 1.2.3. ChatGPT also assisted with troubleshooting Python and Git push/pull issues. The analysis, parameter selection, interpretation of results and final decisions were my own, with AI used as a supporting tool throughout. I reviewed and understood all content before submission.
 
