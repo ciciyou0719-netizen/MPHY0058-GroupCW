@@ -155,7 +155,10 @@ Finally, plotting all the information produces Figure 11.
 
 The estimation turned out to be 71.9bpm.
 
-result evaluation
+#### result evaluation
+In figure 10, the number of peaks marked by red dots is considered as heartbeat estimation. When it comes to figure 11 produced based on FFT, the first peak is taken to calculate heartbeat. In terms of visibility, peaks of the amplitude are mainly showing the frequency composition of the signal separately based on FFT, and method 1 tends to present a more continuous variation of data collected. 
+
+The number of heartbeats acquired from method 1 and 2 are identical, which is 71.9 bpm. Baseline drift is removed by the same coding method in both, and optional argument is set to decrease any other possible noises in detection. However, for noises that are over our set prominence, they may still limit the accuracy. Also, the edge artefacts and its correction in coding for removing baseline drift may still affect the accuracy and reliability. 
 
 ![Figure of the FFT of baseline removed mean greyscale brightness against time, with prevelant peaks marked.](images/BPMwithFFT.png)
 
@@ -171,6 +174,7 @@ result evaluation
 
 **Yusufboy Yusupov:**  ChatGPT by OpenAI (GPT-6.2) was used to assist with Git push and pull operations, commit message issues, clarify technical concepts, and provide feedback on my explanations in the report Section 1.2.1. The decisions and analysis in Section 1.2.1 were my own work. GitHub Copilot was used within Visual Studio Code solely to improve the wording and clarity of code comments and explain errors in my code.
 
+**Jessica Wang:** ChatGPT (GPT-6.0) was used to assist with Git related issues, clarify concepts, grammar check in writting report and methodologies discussion for coding. 
 ## References
 Heart Attack Association. (n.d.). Target Heart Rates Chart. Retrieved December 3, 2026, from https://www.heart.org/en/healthy-living/exercise-and-physical-activity/fitness-basics/target-heart-rates?googsrc=ai-uk
 
@@ -179,3 +183,5 @@ Allen, J. (2007). Photoplethysmography and its application in clinical physiolog
 Mather, J. D., Hayes, L. D., Mair, J. L., & Sculthorpe, N. F. (2024). Validity of resting heart rate derived from contact-based smartphone photoplethysmography compared with electrocardiography: a scoping review and checklist for optimal acquisition and reporting. Frontiers in Digital Health, 6, 1326511. https://doi.org/10.3389/FDGTH.2024.1326511/TEXT
 
 Scully, C. G., Lee, J., Meyer, J., Gorbach, A. M., Granquist-Fraser, D., Mendelson, Y., & Chon, K. H. (2012). Physiological parameter monitoring from optical recordings with a mobile phone. IEEE Transactions on Biomedical Engineering, 59(2), 303–306. https://doi.org/10.1109/TBME.2011.2163157
+
+Park, J., Seok, H. S., Kim, S., & Shin, H. (2022). Photoplethysmogram Analysis and Applications: An Integrative Review. Frontiers in Physiology, 12, 808451. https://doi.org/10.3389/fphys.2021.808451
