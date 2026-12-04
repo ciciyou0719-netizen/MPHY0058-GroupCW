@@ -115,15 +115,15 @@ For better visualization, increasing the resolution of time axis and narrow the 
 
 ![Figure of mean greyscale brightness against number of frames](images/MeanGreyscaleBrightness.png)
 
-*Figure 7*
+*Figure 7: signal collected*
 
 ![Figure of mean greyscale brightness against number of frames, with baseline drift.](images/MeanGreyscaleBrightness_BaselineDrift.png)
 
-*Figure 8*
+*Figure 8: signal collected (blue) and estimated baseline (orange)*
 
 ![Figure of baseline removed mean greyscale brightness against time.](images/BaselineRemovedGreyscaleBrightness.png)
 
-*Figure 9*
+*Figure 9: signal collected after baseline removed *
 
 
 ### Task 2: Heart Rate Estimation
@@ -143,7 +143,7 @@ The estimation turned out to be 71.9bpm.
 
 ![Figure of baseline removed mean greyscale brightness against time, with the zero baseline shown and the detected peaks marked.](images/BPMwithFindPeak.png)
 
-*Figure 10*
+*Figure 10: signal detected with baseline removed (blue), peaks (red dot) and zero baseline (red line) *
 
 
 #### Method 2: FFT
@@ -162,7 +162,7 @@ The number of heartbeats acquired from method 1 and 2 are identical, which is 71
 
 ![Figure of the FFT of baseline removed mean greyscale brightness against time, with prevelant peaks marked.](images/BPMwithFFT.png)
 
-*Figure 11*
+*Figure 11: FFT of the signal (blue) with peaks (red dots) *
 
 ## AI Declaration
 
