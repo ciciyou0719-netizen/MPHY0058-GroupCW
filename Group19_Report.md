@@ -180,7 +180,7 @@ Heart Attack Association. (n.d.). Target Heart Rates Chart. Retrieved December 3
 
 Allen, J. (2007). Photoplethysmography and its application in clinical physiological measurement. Physiological Measurement, 28(3), R1. https://doi.org/10.1088/0967-3334/28/3/R01
 
-Mather, J. D., Hayes, L. D., Mair, J. L., & Sculthorpe, N. F. (2024). Validity of resting heart rate derived from contact-based smartphone photoplethysmography compared with electrocardiography: a scoping review and checklist for optimal acquisition and reporting. Frontiers in Digital Health, 6, 1326511. https://doi.org/10.3389/FDGTH.2024.1326511/TEXT
+Mather, J. D., Hayes, L. D., Mair, J. L., & Sculthorpe, N. F. (2024). Validity of resting heart rate derived from contact-based smartphone photoplethysmography compared with electrocardiography: a scoping review and checklist for optimal acquisition and reporting. Frontiers in Digital Health, 6, 1326511. https://doi.org/10.3389/fdgth.2024.1326511
 
 Scully, C. G., Lee, J., Meyer, J., Gorbach, A. M., Granquist-Fraser, D., Mendelson, Y., & Chon, K. H. (2012). Physiological parameter monitoring from optical recordings with a mobile phone. IEEE Transactions on Biomedical Engineering, 59(2), 303–306. https://doi.org/10.1109/TBME.2011.2163157
 
