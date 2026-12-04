@@ -121,7 +121,7 @@ The third block of code is step 2 - data processing. To begin, the list `meanFra
 Plotting the baseline along with the data gives Figure 7. Finally, the baseline drift was subtracted from the data, producing Figure 8.
 
 
-#### result evaluation
+#### Result evaluation
 In Task 1, three figures are produced to show ‘data extracted’, ‘original baseline’, and ‘removed baseline’ relatively. 
 
 The slow decreasing trend marked in Figure 8 represents a background variation caused by external factors such as respiration change, body motion and drug use, etc. (Park et al., 2022). As the result of removing this trend shown in Figure 8 and figure 9, the waveform is well reserved, and the peaks we used to figure out heartbeats are more visible comparing to Figure 7. What’s more, it also improves the visibility of details in wave fluctuations, as a small dip can be observed and followed by continuous rise until the next peak. 
@@ -171,7 +171,7 @@ Finally, plotting all the information produces Figure 11.
 
 The estimation turned out to be 71.9bpm.
 
-#### result evaluation
+#### Result evaluation
 In figure 10, the number of peaks marked by red dots is considered as heartbeat estimation. When it comes to figure 11 produced based on FFT, the first peak is taken to calculate heartbeat. In terms of visibility, peaks of the amplitude are mainly showing the frequency composition of the signal separately based on FFT, and method 1 tends to present a more continuous variation of data collected. 
 
 The number of heartbeats acquired from method 1 and 2 are identical, which is 71.9 bpm. Baseline drift is removed by the same coding method in both, and optional argument is set to decrease any other possible noises in detection. However, for noises that are over our set prominence, they may still limit the accuracy. Also, the edge artefacts and its correction in coding for removing baseline drift may still affect the accuracy and reliability. 
